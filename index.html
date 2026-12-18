@@ -1,109 +1,500 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
+... (lanjutan seluruh kode HTML kamu di bawahnya) ...
+
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Blue Carbon Pesisir Selatan Cilacap</title>
+  <title>Blue Carbon Assessment • Segara Anakan, Cilacap</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #1e293b; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background:#f8fafc; color:#1e293b; }
     .badge-q1 { background:#dcfce7; color:#166534; }
     .badge-q2 { background:#fee2e2; color:#991b1b; }
     .badge-q3 { background:#ffedd5; color:#9a3412; }
     .badge-q4 { background:#e2e8f0; color:#334155; }
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(10,46,54,0.86), rgba(15,61,62,0.72), rgba(57,0,0,0.68)), url('Foto_Mangrove.jpg') center/cover no-repeat;
+    }
   </style>
 </head>
 <body>
-  <!-- Header -->
-  <header class="bg-[#0f3d3e] text-white py-10 px-6 shadow-md">
-    <div class="max-w-6xl mx-auto">
-      <p class="text-teal-300 text-sm font-semibold uppercase tracking-wider">UAS PL4016 • Urban Analytics</p>
-      <h1 class="text-3xl md:text-4xl font-extrabold mt-2">Analisis Blue Carbon & Prioritas Rehabilitasi Pesisir Selatan Cilacap</h1>
-      <p class="text-slate-200 mt-3 max-w-3xl leading-relaxed">
-        Menjawab krisis ekosistem laguna <strong>Segara Anakan</strong> akibat tekanan industri, sedimentasi, dan konversi lahan.
-        Portal ini mengintegrasikan data penginderaan jauh (ESA WorldCover & Sentinel-2), pemodelan stok karbon 4-pools, uji korelasi tekanan urban, serta dampak kependudukan.
+
+  <!-- Navigasi Sticky -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm font-semibold">
+      <span class="text-[#0a2e36] font-extrabold tracking-tight">Blue Carbon • Segara Anakan, Cilacap</span>
+      <div class="flex flex-wrap gap-3 md:gap-4 text-slate-600">
+        <a href="#background" class="hover:text-teal-700">1. Background</a>
+        <a href="#objectives" class="hover:text-teal-700">2. Objectives</a>
+        <a href="#study-area" class="hover:text-teal-700">3. Study Area & LULC</a>
+        <a href="#framework" class="hover:text-teal-700">4. Carbon Pools</a>
+        <a href="#methodology" class="hover:text-teal-700">4B. Methodology</a>
+        <a href="#workflow" class="hover:text-teal-700">5. Analysis</a>
+        <a href="#projection" class="hover:text-teal-700">6. Projection</a>
+        <a href="#recommendations" class="hover:text-teal-700">7. People & Action</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- COVER / HERO -->
+  <header class="hero-bg text-white min-h-[85vh] flex items-center px-6">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <span class="inline-block bg-teal-400/20 border border-teal-300/40 text-teal-200 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+        Interactive Spatial Story • PL4016 Urban Analytics
+      </span>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+        Blue Carbon Storage & Restoration Prioritization
+      </h1>
+      <p class="text-lg md:text-xl text-slate-100/90 leading-relaxed max-w-2xl">
+        Pemetaan cadangan karbon pesisir, analisis tekanan urbanisasi, dan perumusan prioritas rehabilitasi berbasis dampak sosial di <strong>Pesisir Selatan Kabupaten Cilacap & Laguna Segara Anakan</strong>.
       </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="#background" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3 rounded-lg transition">Explore Story ↓</a>
+        <a href="#study-area" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3 rounded-lg transition">Interactive Maps</a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-6 py-8 space-y-10">
-    <!-- KPI Cards -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
-        <p class="text-xs text-slate-500 font-semibold uppercase">Mangrove Kritis (NDVI &lt; 0.55)</p>
-        <p class="text-2xl font-extrabold text-[#390000] mt-1">496,15 ha</p>
-        <p class="text-xs text-slate-500 mt-1">Terkonsentrasi di Ujunggalang & Kutawaru</p>
+  <main class="max-w-7xl mx-auto px-6 py-16 space-y-24">
+
+    <!-- 1. BACKGROUND & ISSUES -->
+    <section id="background" class="scroll-mt-24 space-y-6">
+      <div>
+        <p class="text-xs font-bold text-teal-700 uppercase tracking-widest">01 • Background & Coastal Issues</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">Kabupaten Cilacap & Krisis Ekosistem Segara Anakan</h2>
       </div>
-      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
-        <p class="text-xs text-slate-500 font-semibold uppercase">Potensi Serapan Rehabilitasi</p>
-        <p class="text-2xl font-extrabold text-teal-700 mt-1">+181.239 t CO₂e</p>
-        <p class="text-xs text-slate-500 mt-1">Tambahan +49.384 ton C</p>
-      </div>
-      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
-        <p class="text-xs text-slate-500 font-semibold uppercase">Nilai Ekonomi Konservatif</p>
-        <p class="text-2xl font-extrabold text-emerald-700 mt-1">Rp2,72 Miliar</p>
-        <p class="text-xs text-slate-500 mt-1">Asumsi Rp15.000 / ton CO₂e</p>
-      </div>
-      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
-        <p class="text-xs text-slate-500 font-semibold uppercase">Korelasi Tekanan Urban</p>
-        <p class="text-2xl font-extrabold text-amber-700 mt-1">r = 0,420</p>
-        <p class="text-xs text-slate-500 mt-1">Signifikan (p = 8,66 × 10⁻⁴²)</p>
+      <p class="text-slate-600 leading-relaxed text-lg">
+        Kabupaten Cilacap memiliki peran strategis ganda di pesisir selatan Jawa Tengah: sebagai simpul industri dan energi nasional sekaligus penjaga salah satu ekosistem mangrove terluas di selatan Pulau Jawa, yaitu kawasan laguna <strong>Segara Anakan</strong>. Dalam beberapa dekade terakhir, dinamika lingkungan dan aktivitas manusia menciptakan tekanan berlapis pada ekosistem pesisir ini.
+      </p>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-[#390000] space-y-2">
+          <h3 class="font-bold text-slate-900 text-lg">Heavy Sedimentation</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Akumulasi lumpur dari daerah aliran sungai utama (seperti Citanduy dan Cibeureum) menyebabkan pendangkalan laguna, munculnya daratan timbul, dan penyempitan habitat perairan payau.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-amber-600 space-y-2">
+          <h3 class="font-bold text-slate-900 text-lg">Land Conversion</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ekspansi lahan terbangun, kawasan industri, permukiman, dan tambak di tepian pesisir menggerus luasan mangrove sehat serta meningkatkan fragmentasi tutupan vegetasi.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-teal-700 space-y-2">
+          <h3 class="font-bold text-slate-900 text-lg">Rising Coastal Risks</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Degradasi mangrove menurunkan kapasitas penyimpanan karbon biru sekaligus melemahkan perlindungan alami masyarakat pesisir dari abrasi, intrusi air laut, dan banjir rob.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Grafik Interaktif -->
-    <section class="grid md:grid-cols-2 gap-6">
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-        <h2 class="text-lg font-bold text-slate-800">Top 10 Desa dengan Mangrove Kritis Terluas (ha)</h2>
-        <p class="text-xs text-slate-500 mb-4">Arahkan kursor ke batang grafik untuk melihat angka pasti.</p>
-        <canvas id="chartTop10" height="220"></canvas>
+    <!-- 2. RESEARCH QUESTIONS & OBJECTIVES -->
+    <section id="objectives" class="scroll-mt-24 bg-[#0a2e36] text-white p-8 md:p-10 rounded-3xl shadow-md space-y-6">
+      <div>
+        <p class="text-xs font-bold text-teal-300 uppercase tracking-widest">02 • Research Questions & Objectives</p>
+        <h2 class="text-2xl md:text-3xl font-extrabold mt-1">Pertanyaan Penelitian & Tujuan Analisis</h2>
       </div>
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-        <h2 class="text-lg font-bold text-slate-800">Proyeksi Stok Karbon Pesisir Selatan (2021–2042)</h2>
-        <p class="text-xs text-slate-500 mb-4">Perbandingan skenario Business as Usual (BaU) vs Rehabilitasi Bertahap (25% per 5 tahun).</p>
-        <canvas id="chartProyeksi" height="220"></canvas>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white/10 p-6 rounded-2xl border border-white/15 space-y-3">
+          <h3 class="font-bold text-teal-200 text-lg">Research Questions</h3>
+          <ul class="text-sm text-slate-100 space-y-2 list-disc list-inside leading-relaxed">
+            <li>Bagaimana sebaran spasial stok karbon biru eksisting dan lokasi mangrove kritis di Pesisir Selatan Cilacap?</li>
+            <li>Apakah jarak terhadap lahan terbangun berkorelasi secara signifikan terhadap penurunan kepadatan karbon?</li>
+            <li>Desa mana yang paling mendesak untuk direhabilitasi dan bagaimana dampaknya terhadap penduduk setempat?</li>
+          </ul>
+        </div>
+        <div class="bg-white/10 p-6 rounded-2xl border border-white/15 space-y-3">
+          <h3 class="font-bold text-teal-200 text-lg">Objectives</h3>
+          <ul class="text-sm text-slate-100 space-y-2 list-disc list-inside leading-relaxed">
+            <li>Mengkuantifikasi stok karbon eksisting dan potensi tambahan serapan dari rehabilitasi mangrove kritis.</li>
+            <li>Memetakan tekanan urbanisasi menggunakan grid heksagon dan uji korelasi Pearson.</li>
+            <li>Merumuskan tipologi intervensi 4 kuadran berbasis ekologi, ekonomi, dan kepadatan penduduk untuk mendukung pengambilan keputusan.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- Filter Tipologi Interaktif -->
-    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-        <div>
-          <h2 class="text-xl font-bold text-slate-800">Eksplorasi Interaktif Tipologi 4 Kuadran Desa</h2>
-          <p class="text-sm text-slate-500">Klik tombol kuadran di bawah untuk menyaring desa, atau <strong>klik baris desa</strong> untuk melihat detail penduduk & tindakan intervensi.</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filterData('ALL')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white">Semua Desa</button>
-          <button onclick="filterData('Q2: Rehabilitasi Darurat')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-red-100 text-red-800">Q2: Darurat</button>
-          <button onclick="filterData('Q1: Konservasi Ketat')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-green-100 text-green-800">Q1: Konservasi</button>
-          <button onclick="filterData('Q3: Restorasi Bertahap')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-orange-100 text-orange-800">Q3: Restorasi</button>
-          <button onclick="filterData('Q4: Pengendalian Ruang')" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-200 text-slate-800">Q4: Pengendalian</button>
-        </div>
+    <!-- 3. STUDY AREA DELINEATION & LULC (LULC DIPINDAH KE ATAS) -->
+    <section id="study-area" class="scroll-mt-24 space-y-10">
+      <div>
+        <p class="text-xs font-bold text-teal-700 uppercase tracking-widest">03 • Study Area Delineation & Baseline Land Cover</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">Deliniasi Pesisir Selatan Cilacap &amp; Tutupan Lahan (LULC 10m)</h2>
+        <p class="text-slate-600 leading-relaxed mt-3">
+          Wilayah utara Kabupaten Cilacap didominasi perbukitan dan daratan pedalaman tanpa ekosistem <em>blue carbon</em>. Oleh karena itu, deliniasi studi difokuskan secara khusus pada <strong>84 desa/kelurahan di koridor Pesisir Selatan dan Laguna Segara Anakan</strong> (koordinat <code>108.75, -7.82</code> hingga <code>109.18, -7.60</code>) agar pemodelan tidak terbias dan rekomendasi kebijakan tepat sasaran.
+        </p>
       </div>
 
-      <div class="overflow-x-auto max-h-96 overflow-y-auto border rounded-lg">
+      
+
+      <!-- Peta Interaktif 2: LULC Detail 10m Selatan (DIPINDAH KE ATAS) -->
+      <div class="bg-white p-4 md:p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">Peta Interaktif 2 • Tutupan Lahan Detail (LULC ESA WorldCover 10m)</h3>
+            <p class="text-xs text-slate-500">Dasar spasial dari <code>lulc_detail_10m_selatan.tif</code> sebelum pemodelan stok karbon biru.</p>
+          </div>
+          <a href="peta_interaktif_lulc_selatan.html" target="_blank" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-700 text-white hover:bg-teal-600 transition">Buka Layar Penuh ↗</a>
+        </div>
+        <iframe src="peta_interaktif_lulc_selatan.html" class="w-full h-[78vh] min-h-[540px] rounded-xl border border-slate-200" loading="lazy"></iframe>
+        <div class="bg-slate-50 border-l-4 border-emerald-700 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-slate-900">Interpretasi &amp; Hasil Utama</p>
+          <p>
+            Data <strong>ESA WorldCover 10m (2021)</strong> memetakan sebaran spasial kelas tutupan lahan eksisting—mulai dari vegetasi mangrove, hutan lahan kering di Nusakambangan, badan air laguna, sawah/tambak, hingga kawasan terbangun di pusat Kota Cilacap. Ketika di-overlay dengan indeks vegetasi <strong>Sentinel-2 NDVI</strong>, kelas mangrove terbagi menjadi <strong>mangrove sehat (NDVI ≥ 0,55)</strong> dan <strong>496,15 ha mangrove kritis (NDVI &lt; 0,55)</strong> yang tersebar di 19 desa pesisir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4A. UNDERSTANDING CARBON & CARBON POOLS -->
+    <section id="framework" class="scroll-mt-24 space-y-6">
+      <div>
+        <p class="text-xs font-bold text-teal-700 uppercase tracking-widest">04 • Conceptual Framework</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">Understanding Blue Carbon &amp; Carbon Pools</h2>
+      </div>
+      <div class="space-y-4 text-slate-600 leading-relaxed">
+        <p>
+          <strong>Karbon biru (<em>blue carbon</em>)</strong> adalah karbon yang diserap dari atmosfer dan tersimpan secara jangka panjang dalam ekosistem pesisir dan laut, terutama hutan mangrove, padang lamun, dan rawa payau. Dibandingkan hutan daratan, mangrove mampu mengunci karbon dalam densitas jauh lebih tinggi karena sedimen basahnya menghambat laju dekomposisi.
+        </p>
+        <p>
+          Dalam analisis ini (selaras dengan pendekatan InVEST), setiap piksel tutupan lahan dievaluasi berdasarkan empat kantong karbon utama berikut:
+        </p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-1">
+          <p class="text-xs font-bold text-teal-700 uppercase">Pool 1</p>
+          <h3 class="font-bold text-slate-900">Above-ground Biomass</h3>
+          <p class="text-xs text-slate-600">Batang, cabang, dan daun vegetasi mangrove hidup.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-1">
+          <p class="text-xs font-bold text-teal-700 uppercase">Pool 2</p>
+          <h3 class="font-bold text-slate-900">Below-ground Biomass</h3>
+          <p class="text-xs text-slate-600">Sistem perakaran tunjang dan akar napas di dalam lumpur.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-1">
+          <p class="text-xs font-bold text-teal-700 uppercase">Pool 3</p>
+          <h3 class="font-bold text-slate-900">Soil Organic Carbon</h3>
+          <p class="text-xs text-slate-600">Cadangan terbesar yang terkunci lama di sedimen pesisir.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 space-y-1">
+          <p class="text-xs font-bold text-teal-700 uppercase">Pool 4</p>
+          <h3 class="font-bold text-slate-900">Dead Organic Matter</h3>
+          <p class="text-xs text-slate-600">Serasah daun, ranting kering, dan kayu lapuk di lantai hutan.</p>
+        </div>
+      </div>
+      <div class="bg-teal-50 border border-teal-200 rounded-2xl p-5 text-sm text-slate-700">
+        <strong>Parameter Model:</strong> Mangrove sehat (NDVI ≥ 0,55) merepresentasikan densitas total <strong>162,20 ton C/ha</strong>, sedangkan mangrove kritis (NDVI &lt; 0,55) hanya menyisakan <strong>62,67 ton C/ha</strong>. Selisih sebesar <strong>99,53 ton C/ha</strong> menjadi dasar perhitungan potensi tambahan serapan dari program rehabilitasi.
+      </div>
+    </section>
+
+    <!-- 4B. METHODOLOGY & ANALYTICAL FRAMEWORK -->
+    <section id="methodology" class="scroll-mt-24 space-y-8">
+      <div>
+        <p class="text-xs font-bold text-teal-700 uppercase tracking-widest">04B • Methodology &amp; Analytical Framework</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">Data Sources, Parameters &amp; Methods</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
         <table class="w-full text-sm text-left">
-          <thead class="bg-slate-50 text-slate-600 sticky top-0">
+          <thead class="bg-[#0a2e36] text-white">
             <tr>
-              <th class="p-3">Desa / Kelurahan</th>
-              <th class="p-3">Tipologi</th>
-              <th class="p-3 text-right">Kritis (ha)</th>
-              <th class="p-3 text-right">Stok Karbon (t C)</th>
-              <th class="p-3 text-right">Penduduk (Jiwa)</th>
+              <th class="p-4">Jenis Data</th>
+              <th class="p-4">Sumber Resmi</th>
+              <th class="p-4">Resolusi / Tahun</th>
+              <th class="p-4">Fungsi dalam Analisis</th>
             </tr>
           </thead>
-          <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr>
+              <td class="p-4 font-semibold">Tutupan Lahan (LULC)</td>
+              <td class="p-4">ESA WorldCover v200</td>
+              <td class="p-4">10 m (2021)</td>
+              <td class="p-4">Mengidentifikasi batas awal mangrove, lahan terbangun, dan tutupan lain.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold">Kerapatan Vegetasi (NDVI)</td>
+              <td class="p-4">Sentinel-2 SR Harmonized</td>
+              <td class="p-4">10 m (2021)</td>
+              <td class="p-4">Memisahkan mangrove sehat (NDVI ≥ 0,55) dan kritis (NDVI &lt; 0,55).</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold">Batas Administrasi</td>
+              <td class="p-4">Shapefile Batas Desa Cilacap</td>
+              <td class="p-4">Vektor (84 Desa)</td>
+              <td class="p-4">Pemotongan wilayah selatan dan agregasi statistik tingkat desa.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-semibold">Kepadatan Penduduk</td>
+              <td class="p-4">WorldPop Global Project</td>
+              <td class="p-4">100 m (2020)</td>
+              <td class="p-4">Mengukur jumlah penduduk terdampak pada zona prioritas rehabilitasi.</td>
+            </tr>
+          </tbody>
         </table>
+      </div>
+
+      <!-- 4 Kartu Penjelasan Metodologi -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+          <p class="text-xs font-bold text-teal-700 uppercase">Method 1 • Carbon Modeling</p>
+          <h3 class="font-bold text-slate-900 text-lg">InVEST-Aligned 4 Carbon Pools</h3>
+          <div class="overflow-x-auto border rounded-lg">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                  <th class="p-3">Kelas Mangrove</th>
+                  <th class="p-3 text-right">Kondisi NDVI</th>
+                  <th class="p-3 text-right">Total Stok</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="p-3 font-semibold">Mangrove Sehat</td>
+                  <td class="p-3 text-right">≥ 0,55</td>
+                  <td class="p-3 text-right font-bold text-emerald-700">162,20 t C/ha</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold">Mangrove Kritis</td>
+                  <td class="p-3 text-right">&lt; 0,55</td>
+                  <td class="p-3 text-right font-bold text-[#390000]">62,67 t C/ha</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500"><strong>Hasil:</strong> Selisih <strong>99,53 ton C/ha</strong> menjadi basis perhitungan potensi serapan saat mangrove kritis direhabilitasi.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+          <p class="text-xs font-bold text-teal-700 uppercase">Method 2 • Spatial Aggregation</p>
+          <h3 class="font-bold text-slate-900 text-lg">Hexagon Grid (1×1 km) &amp; Zonal Statistics</h3>
+          <div class="bg-white rounded-xl border border-slate-200 p-2">
+            <img src="04_Peta_Hexagon_Karbon_Selatan.png" alt="Peta Hexagon Karbon" class="w-full h-auto object-contain rounded-lg">
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Merangkum nilai piksel karbon ke dalam sel heksagon seragam 1 × 1 km agar perbandingan kepadatan karbon tidak terbias oleh bentuk dan luas batas desa.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+          <p class="text-xs font-bold text-teal-700 uppercase">Method 3 • Statistical Test</p>
+          <h3 class="font-bold text-slate-900 text-lg">Uji Korelasi Pearson (Urban Pressure)</h3>
+          <div class="bg-white rounded-xl border border-slate-200 p-2">
+            <img src="06_Scatter_Korelasi_Jarak_Karbon.png" alt="Grafik Korelasi Pearson" class="w-full h-auto object-contain rounded-lg">
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-amber-50 p-2 rounded-lg text-amber-900 font-bold text-center">r = 0,420 (Positif)</div>
+            <div class="bg-teal-50 p-2 rounded-lg text-teal-900 font-bold text-center">p = 8,66 × 10⁻⁴²</div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+          <p class="text-xs font-bold text-teal-700 uppercase">Method 4 • Prioritization &amp; Projection</p>
+          <h3 class="font-bold text-slate-900 text-lg">4-Quadrant Typology &amp; Scenario Modeling</h3>
+          <div class="bg-white rounded-xl border border-slate-200 p-2">
+            <img src="07_Peta_Tipologi_Kuadran_Desa.png" alt="Peta Tipologi Kuadran" class="w-full h-auto object-contain rounded-lg">
+          </div>
+          <p class="text-xs text-slate-600">
+            84 desa terbagi menjadi <strong>Q1 (36 desa)</strong>, <strong>Q2 Darurat (6 desa)</strong>, <strong>Q3 (1 desa)</strong>, dan <strong>Q4 (41 desa)</strong>.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Footer Transparansi -->
-    <footer class="text-xs text-slate-500 text-center pb-8">
-      <p>Sumber Data: ESA WorldCover 10m (2021), Sentinel-2 SR (GEE), Batas Desa Cilacap, WorldPop 100m (2020) • Audit Data: Luas kritis NDVI (496,15 ha) bersifat lebih konservatif dibandingkan data sekunder (6.249,81 ha).</p>
-    </footer>
+    <!-- 5. STEP-BY-STEP ANALYSIS WORKFLOW -->
+    <section id="workflow" class="scroll-mt-24 space-y-16">
+      <div>
+        <p class="text-xs font-bold text-teal-700 uppercase tracking-widest">05 • Step-by-Step Analysis Results</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">Alur Analisis Spasial &amp; Temuan Kuantitatif</h2>
+      </div>
+
+      <!-- Step 1: Raster Karbon -->
+      <div class="bg-white p-4 md:p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full">Step 1 • Baseline Carbon Raster (10m)</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">Peta Interaktif Raster Stok Karbon Eksisting</h3>
+          </div>
+          <a href="peta_interaktif_raster_karbon.html" target="_blank" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-700 text-white hover:bg-teal-600 transition">Buka Layar Penuh ↗</a>
+        </div>
+        <iframe src="peta_interaktif_raster_karbon.html" class="w-full h-[78vh] min-h-[540px] rounded-xl border border-slate-200" loading="lazy"></iframe>
+        <div class="bg-slate-50 border-l-4 border-teal-700 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-slate-900">Interpretasi &amp; Pembahasan</p>
+          <p>
+            Integrasi klasifikasi tutupan lahan dengan nilai empat <em>carbon pools</em> menghasilkan estimasi stok karbon eksisting sebesar <strong>35,23 juta ton C</strong>. Distribusi nilai tertinggi (piksel hijau tua) terkonsentrasi kuat pada sabuk mangrove <strong>Segara Anakan</strong> dan tutupan hutan <strong>Pulau Nusakambangan</strong>, sedangkan nilai terendah berada di badan air terbuka dan kawasan terbangun perkotaan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2A: Mangrove Kritis -->
+      <div class="bg-white p-4 md:p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold bg-red-100 text-red-800 px-2.5 py-1 rounded-full">Step 2A • Critical Mangrove Prioritization</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">Peta Interaktif Prioritas Mangrove Kritis per Desa</h3>
+          </div>
+          <a href="peta_interaktif_mangrove_kritis.html" target="_blank" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-700 text-white hover:bg-teal-600 transition">Buka Layar Penuh ↗</a>
+        </div>
+        <iframe src="peta_interaktif_mangrove_kritis.html" class="w-full h-[78vh] min-h-[540px] rounded-xl border border-slate-200" loading="lazy"></iframe>
+        <div class="bg-slate-50 border-l-4 border-red-700 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-slate-900">Interpretasi &amp; Hasil Utama</p>
+          <p>
+            Teridentifikasi <strong>496,15 ha mangrove kritis</strong> di 19 desa pesisir selatan. Degradasi terparah berpusat di tiga desa utama yaitu <strong>Ujunggalang (160,73 ha)</strong>, <strong>Kutawaru (118,04 ha)</strong>, dan <strong>Tritih Kulon (61,38 ha)</strong>. Apabila seluruh area kritis ini direhabilitasi, potensi tambahan serapan karbon mencapai <strong>+49.384 ton C</strong> (setara <strong>+181.239 ton CO₂e</strong>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2B: Total Stok Karbon per Desa -->
+      <div class="bg-white p-4 md:p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">Step 2B • Village Carbon Stock</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-2">Peta Interaktif Total Stok Karbon per Desa</h3>
+          </div>
+          <a href="peta_interaktif_total_karbon_desa.html" target="_blank" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-700 text-white hover:bg-teal-600 transition">Buka Layar Penuh ↗</a>
+        </div>
+        <iframe src="peta_interaktif_total_karbon_desa.html" class="w-full h-[78vh] min-h-[540px] rounded-xl border border-slate-200" loading="lazy"></iframe>
+        <div class="bg-slate-50 border-l-4 border-emerald-700 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-slate-900">Interpretasi &amp; Pembahasan</p>
+          <p>
+            Secara administratif, desa dengan total cadangan karbon terbesar adalah <strong>Tambakreja (2,25 juta ton C)</strong> yang mencakup sebagian besar wilayah Pulau Nusakambangan, diikuti oleh <strong>Ujunggalang (960 ribu ton C)</strong> dan <strong>Kubangkangkung (447 ribu ton C)</strong>. Temuan ini menegaskan bahwa strategi mitigasi tidak boleh hanya berfokus pada rehabilitasi, tetapi juga perlindungan ketat (<em>avoided emissions</em>) terhadap desa berstok tinggi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Peta Interaktif 1: Grid Heksagon / Deliniasi -->
+      <div class="bg-white p-4 md:p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm font-bold text-slate-800">Step 2C • Peta Interaktif Grid Heksagon Stok Karbon (1×1 km)</p>
+          <a href="peta_interaktif_cilacap.html" target="_blank" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-700 text-white hover:bg-teal-600 transition">Buka Layar Penuh ↗</a>
+        </div>
+        <iframe src="peta_interaktif_cilacap.html" class="w-full h-[78vh] min-h-[540px] rounded-xl border border-slate-200" loading="lazy"></iframe>
+        <div class="bg-slate-50 border-l-4 border-teal-700 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-slate-900">Interpretasi &amp; Pembahasan</p>
+          <p>
+            Peta ini memperlihatkan batas kajian <strong>84 desa/kelurahan</strong> di pesisir selatan Cilacap yang diagregasi ke dalam grid heksagon 1 × 1 km. Gradasi warna hijau gelap menunjukkan konsentrasi kepadatan karbon tertinggi di sekitar <strong>Laguna Segara Anakan</strong> dan <strong>Pulau Nusakambangan</strong>, sedangkan sel berwarna terang berada di koridor terbangun Kota Cilacap dan kawasan pertanian pedalaman.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3: Uji Korelasi -->
+      <div class="grid md:grid-cols-12 gap-8 items-center bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <div class="md:col-span-7">
+          <img src="06_Scatter_Korelasi_Jarak_Karbon.png" alt="Scatter Korelasi" class="w-full h-auto object-contain rounded-xl border border-slate-100">
+        </div>
+        <div class="md:col-span-5 space-y-3">
+          <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Step 3 • Statistical Test</span>
+          <h3 class="text-2xl font-bold text-slate-900">Uji Korelasi Tekanan Urban (r = 0,420)</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Uji korelasi Pearson antara jarak dari lahan terbangun terhadap kepadatan stok karbon menunjukkan hubungan positif yang signifikan secara statistik (<strong>r = 0,420; p = 8,66 × 10⁻⁴²</strong>). Pola ini mengonfirmasi bahwa semakin dekat suatu kawasan ke pusat kota dan industri, semakin rendah kepadatan karbon pesisir yang tersisa.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PROJECTION & 4-QUADRANT TYPOLOGY -->
+    <section id="projection" class="scroll-mt-24 space-y-12">
+      <div>
+        <p class="text-xs font-bold text-teal-700 uppercase tracking-widest">06 • Future Projection &amp; Prioritization</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-1">Proyeksi 2021–2042 &amp; Tipologi 4 Kuadran</h2>
+      </div>
+
+      <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 class="font-bold text-slate-800 mb-2">Proyeksi Stok Karbon 2021–2042 (Juta ton C)</h3>
+            <canvas id="chartProyeksi" height="220"></canvas>
+          </div>
+          <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+            <h4 class="font-extrabold text-slate-900 text-lg">Interpretasi Skenario 2021–2042</h4>
+            <div class="bg-red-50 border-l-4 border-red-600 p-3 rounded-r-lg">
+              <strong class="text-red-900">Business as Usual (BaU):</strong>
+              Dengan laju degradasi ~1,5% per 5 tahun, stok karbon turun dari <strong>9,65</strong> menjadi <strong>9,07 juta ton C</strong> pada 2042.
+            </div>
+            <div class="bg-emerald-50 border-l-4 border-emerald-600 p-3 rounded-r-lg">
+              <strong class="text-emerald-900">Rehabilitasi Prioritas:</strong>
+              Pemulihan 496,15 ha mangrove kritis menambah <strong>+49.384 ton C (+181.239 ton CO₂e)</strong>, setara nilai ekonomi konservatif <strong>Rp2,72 Miliar</strong> (@Rp15.000/ton CO₂e).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peta Interaktif Valuasi Ekonomi -->
+      <div class="bg-white p-4 md:p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">Peta Interaktif Valuasi Ekonomi Karbon per Desa</h3>
+            <p class="text-xs text-slate-500">Klik desa untuk melihat potensi gain CO₂e serta nilai ekonomi konservatif &amp; optimis (Rupiah).</p>
+          </div>
+          <a href="peta_interaktif_ekonomi_karbon.html" target="_blank" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-700 text-white hover:bg-teal-600 transition">Buka Layar Penuh ↗</a>
+        </div>
+        <iframe src="peta_interaktif_ekonomi_karbon.html" class="w-full h-[78vh] min-h-[540px] rounded-xl border border-slate-200" loading="lazy"></iframe>
+        <div class="bg-slate-50 border-l-4 border-amber-600 p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-slate-900">Interpretasi &amp; Pembahasan</p>
+          <p>
+            Peta valuasi menerjemahkan kerusakan ekologis menjadi insentif ekonomi nyata. Tiga desa penyumbang potensi nilai ekonomi karbon tertinggi pada skenario konservatif (@Rp15.000/t CO₂e) adalah <strong>Ujunggalang (Rp880,66 juta)</strong>, <strong>Kutawaru (Rp646,76 juta)</strong>, dan <strong>Tritih Kulon (Rp336,31 juta)</strong>—yang dapat menjadi dasar pengajuan pendanaan hijau (<em>Payment for Ecosystem Services</em>) maupun CSR industri.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabel Interaktif & Peta WorldPop Berdampingan -->
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6">
+          <!-- Tabel Interaktif -->
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm font-bold text-slate-700">Filter kuadran atau klik nama desa untuk melihat detail penduduk &amp; intervensi:</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterData('ALL')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-800 text-white">Semua</button>
+            <button onclick="filterData('Q2: Rehabilitasi Darurat')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-red-100 text-red-800">Q2: Darurat</button>
+            <button onclick="filterData('Q1: Konservasi Ketat')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-green-100 text-green-800">Q1: Konservasi</button>
+            <button onclick="filterData('Q3: Restorasi Bertahap')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-orange-100 text-orange-800">Q3: Restorasi</button>
+            <button onclick="filterData('Q4: Pengendalian Ruang')" class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-200 text-slate-800">Q4: Pengendalian</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-80 overflow-y-auto border rounded-lg">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 sticky top-0">
+              <tr>
+                <th class="p-3">Desa / Kelurahan</th>
+                <th class="p-3">Tipologi</th>
+                <th class="p-3 text-right">Kritis (ha)</th>
+                <th class="p-3 text-right">Karbon (t C)</th>
+                <th class="p-3 text-right">Penduduk (Jiwa)</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+        </div>
+        <div class="lg:col-span-6">
+          <!-- Peta Interaktif WorldPop -->
+      <div class="bg-white p-4 md:p-5 rounded-2xl shadow-md border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">Peta Interaktif Kepadatan Penduduk (WorldPop 100m Pesisir Selatan)</h3>
+            <p class="text-xs text-slate-500">Visualisasi interaktif dari <code>worldpop_selatan_100m.tif</code> untuk mengidentifikasi konsentrasi masyarakat pesisir terdampak.</p>
+          </div>
+          <a href="peta_interaktif_worldpop_selatan.html" target="_blank" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-teal-700 text-white hover:bg-teal-600 transition">Buka Layar Penuh ↗</a>
+        </div>
+        <iframe src="peta_interaktif_worldpop_selatan.html" class="w-full h-[460px] min-h-[420px] rounded-xl border border-slate-200" loading="lazy"></iframe>
+        <div class="bg-slate-50 border-l-4 border-[#390000] p-4 rounded-r-xl text-sm text-slate-700 space-y-1">
+          <p class="font-bold text-slate-900">Interpretasi &amp; Pembahasan</p>
+          <p>
+            Pola kepadatan penduduk memperlihatkan ketimpangan spasial yang jelas: klaster permukiman padat (warna terang/kuning-oranye) berada di pusat perkotaan dan kawasan industri <strong>Cilacap Tengah–Selatan</strong> yang berbatasan langsung dengan desa-desa bertekanan tinggi seperti <strong>Tritih Kulon</strong> dan <strong>Karangtalun</strong>. Sementara itu, di koridor laguna <strong>Kampung Laut</strong> (Ujunggalang, Ujunggagak, Panikel), kepadatan lebih rendah namun ketergantungan masyarakat terhadap ekosistem mangrove sebagai benteng abrasi dan mata pencaharian sangat tinggi.
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  
 
   <!-- Modal Pop-up Detail Desa -->
   <div id="detailModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
@@ -118,14 +509,216 @@
         <div class="bg-slate-50 p-3 rounded-lg"><p class="text-xs text-slate-500">Nilai Konservatif</p><p id="modalNilai" class="font-bold text-emerald-700"></p></div>
       </div>
       <div class="mt-4 bg-teal-50 border border-teal-100 p-4 rounded-lg">
-        <p class="text-xs font-bold text-teal-800 uppercase">Rekomendasi Intervensi Wajib</p>
+        <p class="text-xs font-bold text-teal-800 uppercase">Rekomendasi Intervensi</p>
+        <p id="modalIntervensi" class="text-sm text-slate-700 mt-1 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PEOPLE & RECOMMENDATIONS -->
+    <section id="recommendations" class="scroll-mt-24 space-y-8">
+      <div class="grid md:grid-cols-12 gap-8 items-center bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        
+        <div class="md:col-span-12 space-y-4">
+          <p class="text-xs font-bold text-teal-700 uppercase tracking-widest">07 • Human Impact &amp; Recommendations</p>
+          <h2 class="text-3xl font-extrabold text-slate-900">Dampak Penduduk &amp; Rekomendasi Kebijakan</h2>
+          <p class="text-slate-600 leading-relaxed">
+            Overlay data kepadatan penduduk <strong>WorldPop 100m</strong> menunjukkan konsentrasi penduduk terpadat berada di pusat Kota Cilacap, sementara wilayah Segara Anakan dan Kampung Laut dihuni masyarakat pesisir yang menggantungkan penghidupannya pada jasa ekosistem mangrove.
+          </p>
+          <div class="grid md:grid-cols-2 gap-4 pt-2">
+          <!-- Q1 -->
+          <div class="bg-green-50 border border-green-200 p-4 rounded-xl text-sm text-green-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-green-200 text-green-900">Q1 • Konservasi Ketat (36 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Stok karbon eksisting tinggi dengan tekanan degradasi rendah (termasuk koridor Pulau Nusakambangan dan sabuk mangrove sehat). Menjaga kawasan ini mencegah emisi karbon lepas (<em>avoided emissions</em>) serta mempertahankan fungsi benteng abrasi bagi masyarakat pesisir.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Penegakan ketat zonasi lindung RTRW, patroli dan pengamanan cadangan karbon eksisting, serta skema <strong>Payment for Ecosystem Services (PES)</strong> untuk memberikan insentif ekonomi bagi desa penjaga hutan.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="bg-red-50 border border-red-200 p-4 rounded-xl text-sm text-red-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-200 text-red-900">Q2 • Rehabilitasi Darurat (6 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Konsentrasi mangrove kritis tertinggi (seperti Ujunggalang, Kutawaru, dan Tritih Kulon). Degradasi mengancam mata pencaharian nelayan/petambak tradisional serta meningkatkan kerentanan terhadap banjir rob dan intrusi air laut.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Intervensi tahun ke-1 melalui <strong>padat karya penanaman mangrove</strong>, pengembangan tambak ramah mangrove (<em>silvofishery</em>), serta pembiayaan prioritas dari dana CSR industri dan pasar karbon (<em>Just Transition</em>).
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-orange-50 border border-orange-200 p-4 rounded-xl text-sm text-orange-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-200 text-orange-900">Q3 • Restorasi Bertahap (1 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Wilayah perbatasan langsung dengan kawasan industri dan permukiman padat (seperti Karangtalun). Tekanan urbanisasi tinggi berpotensi menurunkan kualitas udara, mempercepat erosi tepian, dan memperkecil ruang terbuka hijau pesisir.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Pembangunan <strong>sabuk hijau (<em>green belt</em>)</strong> sebagai zona penyangga kawasan industri melalui kewajiban CSR perusahaan, pemulihan vegetasi bertahap, serta pengawasan baku mutu lingkungan.
+            </p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="bg-slate-100 border border-slate-300 p-4 rounded-xl text-sm text-slate-900 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-800">Q4 • Pengendalian Ruang (41 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Stok karbon biru rendah namun kepadatan penduduk paling tinggi di pusat perkotaan, perdagangan, dan pertanian pedalaman. Aktivitas daratan tetap berdampak tidak langsung melalui limpasan sedimen dan limbah ke laguna.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Pengendalian alih fungsi lahan sesuai RTRW, peningkatan ruang terbuka hijau perkotaan (<em>urban forestry</em>), pengendalian sedimentasi/drainase sungai ke arah Segara Anakan, serta pemantauan spasial berkala.
+            </p>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Peta Interaktif WorldPop -->
+      
+    <div class="grid md:grid-cols-2 gap-4 pt-2">
+          <!-- Q1 -->
+          <div class="bg-green-50 border border-green-200 p-4 rounded-xl text-sm text-green-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-green-200 text-green-900">Q1 • Konservasi Ketat (36 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Stok karbon eksisting tinggi dengan tekanan degradasi rendah (termasuk koridor Pulau Nusakambangan dan sabuk mangrove sehat). Menjaga kawasan ini mencegah emisi karbon lepas (<em>avoided emissions</em>) serta mempertahankan fungsi benteng abrasi bagi masyarakat pesisir.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Penegakan ketat zonasi lindung RTRW, patroli dan pengamanan cadangan karbon eksisting, serta skema <strong>Payment for Ecosystem Services (PES)</strong> untuk memberikan insentif ekonomi bagi desa penjaga hutan.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="bg-red-50 border border-red-200 p-4 rounded-xl text-sm text-red-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-200 text-red-900">Q2 • Rehabilitasi Darurat (6 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Konsentrasi mangrove kritis tertinggi (seperti Ujunggalang, Kutawaru, dan Tritih Kulon). Degradasi mengancam mata pencaharian nelayan/petambak tradisional serta meningkatkan kerentanan terhadap banjir rob dan intrusi air laut.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Intervensi tahun ke-1 melalui <strong>padat karya penanaman mangrove</strong>, pengembangan tambak ramah mangrove (<em>silvofishery</em>), serta pembiayaan prioritas dari dana CSR industri dan pasar karbon (<em>Just Transition</em>).
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-orange-50 border border-orange-200 p-4 rounded-xl text-sm text-orange-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-200 text-orange-900">Q3 • Restorasi Bertahap (1 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Wilayah perbatasan langsung dengan kawasan industri dan permukiman padat (seperti Karangtalun). Tekanan urbanisasi tinggi berpotensi menurunkan kualitas udara, mempercepat erosi tepian, dan memperkecil ruang terbuka hijau pesisir.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Pembangunan <strong>sabuk hijau (<em>green belt</em>)</strong> sebagai zona penyangga kawasan industri melalui kewajiban CSR perusahaan, pemulihan vegetasi bertahap, serta pengawasan baku mutu lingkungan.
+            </p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="bg-slate-100 border border-slate-300 p-4 rounded-xl text-sm text-slate-900 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-800">Q4 • Pengendalian Ruang (41 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Stok karbon biru rendah namun kepadatan penduduk paling tinggi di pusat perkotaan, perdagangan, dan pertanian pedalaman. Aktivitas daratan tetap berdampak tidak langsung melalui limpasan sedimen dan limbah ke laguna.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Pengendalian alih fungsi lahan sesuai RTRW, peningkatan ruang terbuka hijau perkotaan (<em>urban forestry</em>), pengendalian sedimentasi/drainase sungai ke arah Segara Anakan, serta pemantauan spasial berkala.
+            </p>
+          </div>
+        </div>
+    <div class="grid md:grid-cols-2 gap-4 pt-2">
+          <!-- Q1 -->
+          <div class="bg-green-50 border border-green-200 p-4 rounded-xl text-sm text-green-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-green-200 text-green-900">Q1 • Konservasi Ketat (36 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Stok karbon eksisting tinggi dengan tekanan degradasi rendah (termasuk koridor Pulau Nusakambangan dan sabuk mangrove sehat). Menjaga kawasan ini mencegah emisi karbon lepas (<em>avoided emissions</em>) serta mempertahankan fungsi benteng abrasi bagi masyarakat pesisir.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Penegakan ketat zonasi lindung RTRW, patroli dan pengamanan cadangan karbon eksisting, serta skema <strong>Payment for Ecosystem Services (PES)</strong> untuk memberikan insentif ekonomi bagi desa penjaga hutan.
+            </p>
+          </div>
+
+          <!-- Q2 -->
+          <div class="bg-red-50 border border-red-200 p-4 rounded-xl text-sm text-red-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-200 text-red-900">Q2 • Rehabilitasi Darurat (6 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Konsentrasi mangrove kritis tertinggi (seperti Ujunggalang, Kutawaru, dan Tritih Kulon). Degradasi mengancam mata pencaharian nelayan/petambak tradisional serta meningkatkan kerentanan terhadap banjir rob dan intrusi air laut.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Intervensi tahun ke-1 melalui <strong>padat karya penanaman mangrove</strong>, pengembangan tambak ramah mangrove (<em>silvofishery</em>), serta pembiayaan prioritas dari dana CSR industri dan pasar karbon (<em>Just Transition</em>).
+            </p>
+          </div>
+
+          <!-- Q3 -->
+          <div class="bg-orange-50 border border-orange-200 p-4 rounded-xl text-sm text-orange-950 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-200 text-orange-900">Q3 • Restorasi Bertahap (1 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Wilayah perbatasan langsung dengan kawasan industri dan permukiman padat (seperti Karangtalun). Tekanan urbanisasi tinggi berpotensi menurunkan kualitas udara, mempercepat erosi tepian, dan memperkecil ruang terbuka hijau pesisir.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Pembangunan <strong>sabuk hijau (<em>green belt</em>)</strong> sebagai zona penyangga kawasan industri melalui kewajiban CSR perusahaan, pemulihan vegetasi bertahap, serta pengawasan baku mutu lingkungan.
+            </p>
+          </div>
+
+          <!-- Q4 -->
+          <div class="bg-slate-100 border border-slate-300 p-4 rounded-xl text-sm text-slate-900 space-y-1.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-800">Q4 • Pengendalian Ruang (41 Desa)</span>
+            <p class="font-bold text-slate-900 mt-1">Karakteristik &amp; Dampak Penduduk</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Stok karbon biru rendah namun kepadatan penduduk paling tinggi di pusat perkotaan, perdagangan, dan pertanian pedalaman. Aktivitas daratan tetap berdampak tidak langsung melalui limpasan sedimen dan limbah ke laguna.
+            </p>
+            <p class="font-bold text-slate-900 pt-1">Rekomendasi Kebijakan</p>
+            <p class="text-xs leading-relaxed text-slate-700">
+              Pengendalian alih fungsi lahan sesuai RTRW, peningkatan ruang terbuka hijau perkotaan (<em>urban forestry</em>), pengendalian sedimentasi/drainase sungai ke arah Segara Anakan, serta pemantauan spasial berkala.
+            </p>
+          </div>
+        </div>
+    </section>
+
+  </main>
+
+  
+
+  <!-- Modal Pop-up Detail Desa -->
+  <div id="detailModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      <span id="modalBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+      <h3 id="modalTitle" class="text-2xl font-extrabold text-slate-900 mt-3"></h3>
+      <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
+        <div class="bg-slate-50 p-3 rounded-lg"><p class="text-xs text-slate-500">Mangrove Kritis</p><p id="modalKritis" class="font-bold text-slate-800"></p></div>
+        <div class="bg-slate-50 p-3 rounded-lg"><p class="text-xs text-slate-500">Total Stok Karbon</p><p id="modalKarbon" class="font-bold text-slate-800"></p></div>
+        <div class="bg-slate-50 p-3 rounded-lg"><p class="text-xs text-slate-500">Estimasi Penduduk</p><p id="modalPop" class="font-bold text-slate-800"></p></div>
+        <div class="bg-slate-50 p-3 rounded-lg"><p class="text-xs text-slate-500">Nilai Konservatif</p><p id="modalNilai" class="font-bold text-emerald-700"></p></div>
+      </div>
+      <div class="mt-4 bg-teal-50 border border-teal-100 p-4 rounded-lg">
+        <p class="text-xs font-bold text-teal-800 uppercase">Rekomendasi Intervensi</p>
         <p id="modalIntervensi" class="text-sm text-slate-700 mt-1 leading-relaxed"></p>
       </div>
     </div>
   </div>
 
   <script>
-    const rawData = [{"NAMOBJ": "Ujunggalang", "Total_Karbon_tonC": 960169.44, "Luas_Mangrove_Kritis_ha": 160.73, "Nilai_Konservatif_Rp": 880660200.0, "Nilai_Optimis_Rp": 2935534000.0, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, skema silvofishery (tambak ramah mangrove) untuk nelayan, dan padat karya penanaman."}, {"NAMOBJ": "Kutawaru", "Total_Karbon_tonC": 419726.16, "Luas_Mangrove_Kritis_ha": 118.04, "Nilai_Konservatif_Rp": 646756050.0, "Nilai_Optimis_Rp": 2155853500.0, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, skema silvofishery (tambak ramah mangrove) untuk nelayan, dan padat karya penanaman."}, {"NAMOBJ": "Tritih Kulon", "Total_Karbon_tonC": 142995.02, "Luas_Mangrove_Kritis_ha": 61.38, "Nilai_Konservatif_Rp": 336308700.0, "Nilai_Optimis_Rp": 1121029000.0, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, skema silvofishery (tambak ramah mangrove) untuk nelayan, dan padat karya penanaman."}, {"NAMOBJ": "Binangun", "Total_Karbon_tonC": 95580.75, "Luas_Mangrove_Kritis_ha": 35.85, "Nilai_Konservatif_Rp": 196426650.0, "Nilai_Optimis_Rp": 654755500.0, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, skema silvofishery (tambak ramah mangrove) untuk nelayan, dan padat karya penanaman."}, {"NAMOBJ": "Panikel", "Total_Karbon_tonC": 233321.0, "Luas_Mangrove_Kritis_ha": 32.85, "Nilai_Konservatif_Rp": 179989350.0, "Nilai_Optimis_Rp": 599964500.0, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, skema silvofishery (tambak ramah mangrove) untuk nelayan, dan padat karya penanaman."}, {"NAMOBJ": "Ujunggagak", "Total_Karbon_tonC": 200598.84, "Luas_Mangrove_Kritis_ha": 20.05, "Nilai_Konservatif_Rp": 109856700.0, "Nilai_Optimis_Rp": 366189000.0, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, skema silvofishery (tambak ramah mangrove) untuk nelayan, dan padat karya penanaman."}, {"NAMOBJ": "Karangtalun", "Total_Karbon_tonC": 45380.06, "Luas_Mangrove_Kritis_ha": 18.29, "Nilai_Konservatif_Rp": 100213050.0, "Nilai_Optimis_Rp": 334043500.0, "Tipologi_Intervensi": "Q3: Restorasi Bertahap", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pembangunan sabuk hijau (green belt) penyangga kawasan industri melalui dana CSR dan pemulihan bertahap."}, {"NAMOBJ": "Brebeg", "Total_Karbon_tonC": 231370.66, "Luas_Mangrove_Kritis_ha": 9.69, "Nilai_Konservatif_Rp": 53092950.0, "Nilai_Optimis_Rp": 176976500.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Babakan", "Total_Karbon_tonC": 55567.62, "Luas_Mangrove_Kritis_ha": 9.69, "Nilai_Konservatif_Rp": 53092950.0, "Nilai_Optimis_Rp": 176976500.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Tambakreja", "Total_Karbon_tonC": 2251563.52, "Luas_Mangrove_Kritis_ha": 9.48, "Nilai_Konservatif_Rp": 51941850.0, "Nilai_Optimis_Rp": 173139500.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Rawaapu", "Total_Karbon_tonC": 157186.96, "Luas_Mangrove_Kritis_ha": 7.09, "Nilai_Konservatif_Rp": 38847150.0, "Nilai_Optimis_Rp": 129490500.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Cimurutu", "Total_Karbon_tonC": 131244.24, "Luas_Mangrove_Kritis_ha": 6.81, "Nilai_Konservatif_Rp": 37312950.0, "Nilai_Optimis_Rp": 124376500.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Tritih Lor", "Total_Karbon_tonC": 107925.64, "Luas_Mangrove_Kritis_ha": 1.51, "Nilai_Konservatif_Rp": 8273400.0, "Nilai_Optimis_Rp": 27578000.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Donan", "Total_Karbon_tonC": 15010.62, "Luas_Mangrove_Kritis_ha": 1.1, "Nilai_Konservatif_Rp": 6026850.0, "Nilai_Optimis_Rp": 20089500.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Tegalkatilayu", "Total_Karbon_tonC": 21949.72, "Luas_Mangrove_Kritis_ha": 0.59, "Nilai_Konservatif_Rp": 3232500.0, "Nilai_Optimis_Rp": 10775000.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Mertasinga", "Total_Karbon_tonC": 35745.46, "Luas_Mangrove_Kritis_ha": 0.23, "Nilai_Konservatif_Rp": 1260150.0, "Nilai_Optimis_Rp": 4200500.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Kebonmanis", "Total_Karbon_tonC": 13700.95, "Luas_Mangrove_Kritis_ha": 0.15, "Nilai_Konservatif_Rp": 821850.0, "Nilai_Optimis_Rp": 2739500.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Tritih Wetan", "Total_Karbon_tonC": 22041.93, "Luas_Mangrove_Kritis_ha": 0.13, "Nilai_Konservatif_Rp": 712350.0, "Nilai_Optimis_Rp": 2374500.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Gumilir", "Total_Karbon_tonC": 22189.04, "Luas_Mangrove_Kritis_ha": 0.02, "Nilai_Konservatif_Rp": 109500.0, "Nilai_Optimis_Rp": 365000.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Sidaurip", "Total_Karbon_tonC": 128292.61, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kubangkangkung", "Total_Karbon_tonC": 447530.16, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Maos Lor", "Total_Karbon_tonC": 33923.29, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Bojong", "Total_Karbon_tonC": 188345.38, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Plajan", "Total_Karbon_tonC": 121536.69, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Jeruklegi Kulon", "Total_Karbon_tonC": 155354.75, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Keleng", "Total_Karbon_tonC": 61687.75, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Pesanggrahan", "Total_Karbon_tonC": 52286.84, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Bulupayung", "Total_Karbon_tonC": 77878.11, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Patimuan", "Total_Karbon_tonC": 83993.99, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karangjengkol", "Total_Karbon_tonC": 136333.74, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Ciwuni", "Total_Karbon_tonC": 129348.28, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Cilibang", "Total_Karbon_tonC": 130946.62, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Mandala", "Total_Karbon_tonC": 128704.91, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Gintungreja", "Total_Karbon_tonC": 58204.76, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kawunganten", "Total_Karbon_tonC": 76182.1, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Sawangan", "Total_Karbon_tonC": 164473.31, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Rawajaya", "Total_Karbon_tonC": 133097.58, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Bantarsari", "Total_Karbon_tonC": 102727.56, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karangkemiri", "Total_Karbon_tonC": 26546.04, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Bringkeng", "Total_Karbon_tonC": 44638.15, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Klapagada", "Total_Karbon_tonC": 14616.11, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Sumingkir", "Total_Karbon_tonC": 105104.81, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Mernek", "Total_Karbon_tonC": 30483.28, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Maos Kidul", "Total_Karbon_tonC": 23300.2, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Dondong", "Total_Karbon_tonC": 78650.1, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Purwodadi", "Total_Karbon_tonC": 41656.77, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Kesugihan", "Total_Karbon_tonC": 32305.94, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Karangrena", "Total_Karbon_tonC": 30718.31, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Kalijaran", "Total_Karbon_tonC": 24234.51, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Jeruklegi Wetan", "Total_Karbon_tonC": 113092.64, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Sidamukti", "Total_Karbon_tonC": 114560.91, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Ujungmanik", "Total_Karbon_tonC": 165120.1, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kuripan", "Total_Karbon_tonC": 50058.84, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Penggalang", "Total_Karbon_tonC": 56577.87, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kalipucang", "Total_Karbon_tonC": 853.1, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Karangsari", "Total_Karbon_tonC": 52027.86, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Jangrana", "Total_Karbon_tonC": 77138.01, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kalikudi", "Total_Karbon_tonC": 33830.14, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Kalisabuk", "Total_Karbon_tonC": 79980.23, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karangreja", "Total_Karbon_tonC": 7649.51, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Kesugihan Kidul", "Total_Karbon_tonC": 60284.11, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Doplang", "Total_Karbon_tonC": 36628.43, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Adipala", "Total_Karbon_tonC": 38937.24, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Adireja Kulon", "Total_Karbon_tonC": 15256.94, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Grugu", "Total_Karbon_tonC": 50336.11, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Adiraja", "Total_Karbon_tonC": 39885.51, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Adireja Wetan", "Total_Karbon_tonC": 13730.45, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Karangkadri", "Total_Karbon_tonC": 32497.34, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Gombolharjo", "Total_Karbon_tonC": 29836.3, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Wlahar", "Total_Karbon_tonC": 47391.74, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Menganti", "Total_Karbon_tonC": 54427.52, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Pamotan", "Total_Karbon_tonC": 2.81, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Kuripan Kidul", "Total_Karbon_tonC": 37010.78, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Slarang", "Total_Karbon_tonC": 54533.13, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karangbenda", "Total_Karbon_tonC": 84255.45, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Lomanis", "Total_Karbon_tonC": 22325.92, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Bunton", "Total_Karbon_tonC": 58225.39, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karanganyar", "Total_Karbon_tonC": 25754.22, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Sidanegara", "Total_Karbon_tonC": 14997.3, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Gunungsimping", "Total_Karbon_tonC": 13446.33, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Tegalreja", "Total_Karbon_tonC": 2125.26, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Sidakaya", "Total_Karbon_tonC": 7466.84, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}, {"NAMOBJ": "Cilacap", "Total_Karbon_tonC": 10932.16, "Luas_Mangrove_Kritis_ha": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Estimasi_Penduduk": 0, "Kepadatan_jiwa_ha": 0, "Intervensi": "Pemeliharaan ruang terbuka biru-hijau dan pengendalian izin alih fungsi lahan pesisir."}];
+    const rawData = [{"NAMOBJ": "Ujunggalang", "Luas_Mangrove_Kritis_ha": 160.73, "Total_Karbon_tonC": 960169.44, "Potensi_Gain_CO2e": 58710.68, "Nilai_Konservatif_Rp": 880660200.0, "Nilai_Optimis_Rp": 2935534000.0, "Estimasi_Penduduk": 13256, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, pengembangan tambak ramah mangrove (silvofishery), dan padat karya penanaman."}, {"NAMOBJ": "Kutawaru", "Luas_Mangrove_Kritis_ha": 118.04, "Total_Karbon_tonC": 419726.16, "Potensi_Gain_CO2e": 43117.07, "Nilai_Konservatif_Rp": 646756050.0, "Nilai_Optimis_Rp": 2155853500.0, "Estimasi_Penduduk": 30819, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, pengembangan tambak ramah mangrove (silvofishery), dan padat karya penanaman."}, {"NAMOBJ": "Tritih Kulon", "Luas_Mangrove_Kritis_ha": 61.38, "Total_Karbon_tonC": 142995.02, "Potensi_Gain_CO2e": 22420.58, "Nilai_Konservatif_Rp": 336308700.0, "Nilai_Optimis_Rp": 1121029000.0, "Estimasi_Penduduk": 20499, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, pengembangan tambak ramah mangrove (silvofishery), dan padat karya penanaman."}, {"NAMOBJ": "Binangun", "Luas_Mangrove_Kritis_ha": 35.85, "Total_Karbon_tonC": 95580.75, "Potensi_Gain_CO2e": 13095.11, "Nilai_Konservatif_Rp": 196426650.0, "Nilai_Optimis_Rp": 654755500.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, pengembangan tambak ramah mangrove (silvofishery), dan padat karya penanaman."}, {"NAMOBJ": "Binangun", "Luas_Mangrove_Kritis_ha": 35.85, "Total_Karbon_tonC": 95580.75, "Potensi_Gain_CO2e": 13095.11, "Nilai_Konservatif_Rp": 196426650.0, "Nilai_Optimis_Rp": 654755500.0, "Estimasi_Penduduk": 2454, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, pengembangan tambak ramah mangrove (silvofishery), dan padat karya penanaman."}, {"NAMOBJ": "Binangun", "Luas_Mangrove_Kritis_ha": 35.85, "Total_Karbon_tonC": 95580.75, "Potensi_Gain_CO2e": 13095.11, "Nilai_Konservatif_Rp": 196426650.0, "Nilai_Optimis_Rp": 654755500.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, pengembangan tambak ramah mangrove (silvofishery), dan padat karya penanaman."}, {"NAMOBJ": "Panikel", "Luas_Mangrove_Kritis_ha": 32.85, "Total_Karbon_tonC": 233321.0, "Potensi_Gain_CO2e": 11999.29, "Nilai_Konservatif_Rp": 179989350.0, "Nilai_Optimis_Rp": 599964500.0, "Estimasi_Penduduk": 6679, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, pengembangan tambak ramah mangrove (silvofishery), dan padat karya penanaman."}, {"NAMOBJ": "Ujunggagak", "Luas_Mangrove_Kritis_ha": 20.05, "Total_Karbon_tonC": 200598.84, "Potensi_Gain_CO2e": 7323.78, "Nilai_Konservatif_Rp": 109856700.0, "Nilai_Optimis_Rp": 366189000.0, "Estimasi_Penduduk": 4817, "Tipologi_Intervensi": "Q2: Rehabilitasi Darurat", "Intervensi": "Rehabilitasi mangrove prioritas tahun ke-1, pengembangan tambak ramah mangrove (silvofishery), dan padat karya penanaman."}, {"NAMOBJ": "Karangtalun", "Luas_Mangrove_Kritis_ha": 18.29, "Total_Karbon_tonC": 45380.06, "Potensi_Gain_CO2e": 6680.87, "Nilai_Konservatif_Rp": 100213050.0, "Nilai_Optimis_Rp": 334043500.0, "Estimasi_Penduduk": 13619, "Tipologi_Intervensi": "Q3: Restorasi Bertahap", "Intervensi": "Pembangunan sabuk hijau (green belt) penyangga kawasan industri melalui dana CSR dan pemulihan bertahap."}, {"NAMOBJ": "Brebeg", "Luas_Mangrove_Kritis_ha": 9.69, "Total_Karbon_tonC": 231370.66, "Potensi_Gain_CO2e": 3539.53, "Nilai_Konservatif_Rp": 53092950.0, "Nilai_Optimis_Rp": 176976500.0, "Estimasi_Penduduk": 5134, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Babakan", "Luas_Mangrove_Kritis_ha": 9.69, "Total_Karbon_tonC": 55567.62, "Potensi_Gain_CO2e": 3539.53, "Nilai_Konservatif_Rp": 53092950.0, "Nilai_Optimis_Rp": 176976500.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Babakan", "Luas_Mangrove_Kritis_ha": 9.69, "Total_Karbon_tonC": 55567.62, "Potensi_Gain_CO2e": 3539.53, "Nilai_Konservatif_Rp": 53092950.0, "Nilai_Optimis_Rp": 176976500.0, "Estimasi_Penduduk": 1738, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Tambakreja", "Luas_Mangrove_Kritis_ha": 9.48, "Total_Karbon_tonC": 2251563.52, "Potensi_Gain_CO2e": 3462.79, "Nilai_Konservatif_Rp": 51941850.0, "Nilai_Optimis_Rp": 173139500.0, "Estimasi_Penduduk": 12, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Tambakreja", "Luas_Mangrove_Kritis_ha": 9.48, "Total_Karbon_tonC": 2251563.52, "Potensi_Gain_CO2e": 3462.79, "Nilai_Konservatif_Rp": 51941850.0, "Nilai_Optimis_Rp": 173139500.0, "Estimasi_Penduduk": 50773, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Rawaapu", "Luas_Mangrove_Kritis_ha": 7.09, "Total_Karbon_tonC": 157186.96, "Potensi_Gain_CO2e": 2589.81, "Nilai_Konservatif_Rp": 38847150.0, "Nilai_Optimis_Rp": 129490500.0, "Estimasi_Penduduk": 7463, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Cimurutu", "Luas_Mangrove_Kritis_ha": 6.81, "Total_Karbon_tonC": 131244.24, "Potensi_Gain_CO2e": 2487.53, "Nilai_Konservatif_Rp": 37312950.0, "Nilai_Optimis_Rp": 124376500.0, "Estimasi_Penduduk": 3472, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Tritih Lor", "Luas_Mangrove_Kritis_ha": 1.51, "Total_Karbon_tonC": 107925.64, "Potensi_Gain_CO2e": 551.56, "Nilai_Konservatif_Rp": 8273400.0, "Nilai_Optimis_Rp": 27578000.0, "Estimasi_Penduduk": 9089, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Donan", "Luas_Mangrove_Kritis_ha": 1.1, "Total_Karbon_tonC": 15010.62, "Potensi_Gain_CO2e": 401.79, "Nilai_Konservatif_Rp": 6026850.0, "Nilai_Optimis_Rp": 20089500.0, "Estimasi_Penduduk": 15436, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Tegalkatilayu", "Luas_Mangrove_Kritis_ha": 0.59, "Total_Karbon_tonC": 21949.72, "Potensi_Gain_CO2e": 215.5, "Nilai_Konservatif_Rp": 3232500.0, "Nilai_Optimis_Rp": 10775000.0, "Estimasi_Penduduk": 9645, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Mertasinga", "Luas_Mangrove_Kritis_ha": 0.23, "Total_Karbon_tonC": 35745.46, "Potensi_Gain_CO2e": 84.01, "Nilai_Konservatif_Rp": 1260150.0, "Nilai_Optimis_Rp": 4200500.0, "Estimasi_Penduduk": 15822, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Kebonmanis", "Luas_Mangrove_Kritis_ha": 0.15, "Total_Karbon_tonC": 13700.95, "Potensi_Gain_CO2e": 54.79, "Nilai_Konservatif_Rp": 821850.0, "Nilai_Optimis_Rp": 2739500.0, "Estimasi_Penduduk": 12015, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Tritih Wetan", "Luas_Mangrove_Kritis_ha": 0.13, "Total_Karbon_tonC": 22041.93, "Potensi_Gain_CO2e": 47.49, "Nilai_Konservatif_Rp": 712350.0, "Nilai_Optimis_Rp": 2374500.0, "Estimasi_Penduduk": 7216, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Gumilir", "Luas_Mangrove_Kritis_ha": 0.02, "Total_Karbon_tonC": 22189.04, "Potensi_Gain_CO2e": 7.3, "Nilai_Konservatif_Rp": 109500.0, "Nilai_Optimis_Rp": 365000.0, "Estimasi_Penduduk": 15422, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Sidaurip", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 128292.61, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 6083, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Sidaurip", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 128292.61, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kubangkangkung", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 447530.16, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 9376, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Maos Lor", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 33923.29, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 3905, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Bojong", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 188345.38, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 9079, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Plajan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 121536.69, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5333, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Jeruklegi Kulon", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 155354.75, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5130, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Keleng", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 61687.75, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2173, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Pesanggrahan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 52286.84, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2414, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Pesanggrahan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 52286.84, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Bulupayung", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 77878.11, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 6664, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Bulupayung", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 77878.11, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4514, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Patimuan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 83993.99, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4768, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karangjengkol", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 136333.74, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5212, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Ciwuni", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 129348.28, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2428, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Cilibang", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 130946.62, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2440, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Mandala", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 128704.91, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Mandala", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 128704.91, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 1661, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Gintungreja", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 58204.76, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 1786, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kawunganten", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 76182.1, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5484, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Bulupayung", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 159912.01, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 6664, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Bulupayung", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 159912.01, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4514, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Sawangan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 164473.31, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Sawangan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 164473.31, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2660, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Rawajaya", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 133097.58, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5806, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Bantarsari", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 102727.56, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4168, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karangkemiri", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 26546.04, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 38, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karangkemiri", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 26546.04, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2885, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Bringkeng", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 44638.15, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2001, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Klapagada", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 14616.11, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2015, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Sumingkir", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 105104.81, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4302, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Mernek", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 30483.28, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2005, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Maos Kidul", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 23300.2, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2111, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Dondong", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 78650.1, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5158, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Purwodadi", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 41656.77, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2403, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Purwodadi", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 41656.77, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Kesugihan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 32305.94, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4662, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karangrena", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 30718.31, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2547, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Kalijaran", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 24234.51, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 1396, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Jeruklegi Wetan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 113092.64, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5117, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Sidamukti", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 114560.91, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 7689, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Ujungmanik", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 165120.1, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5693, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kuripan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 50058.84, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4535, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Penggalang", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 56577.87, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 6583, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kalipucang", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 853.1, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 43, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karangsari", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 52027.86, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karangsari", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 52027.86, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karangsari", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 52027.86, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4519, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Jangrana", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 77138.01, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4448, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Kalikudi", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 33830.14, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5010, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Kalisabuk", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 79980.23, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 9530, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karangreja", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 7649.51, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karangreja", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 7649.51, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karangreja", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 7649.51, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2692, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Kesugihan Kidul", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 60284.11, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 8819, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Doplang", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 36628.43, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4641, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Adipala", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 38937.24, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 9855, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Adireja Kulon", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 15256.94, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 3089, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Grugu", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 50336.11, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 491, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Adiraja", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 39885.51, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4226, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Adireja Wetan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 13730.45, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 2109, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karangkadri", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 32497.34, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 12090, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Gombolharjo", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 29836.3, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 4374, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Wlahar", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 47391.74, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5490, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Menganti", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 54427.52, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 14308, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Pamotan", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 2.81, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Kuripan Kidul", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 37010.78, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 7031, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Slarang", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 54533.13, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 13010, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karangbenda", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 84255.45, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 5201, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Lomanis", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 22325.92, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 19374, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Bunton", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 58225.39, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 11495, "Tipologi_Intervensi": "Q1: Konservasi Ketat", "Intervensi": "Penegakan zonasi lindung RTRW, pengamanan cadangan karbon eksisting (avoided emissions), dan skema insentif jasa ekosistem (PES)."}, {"NAMOBJ": "Karanganyar", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 25754.22, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Karanganyar", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 25754.22, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 3087, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Sidanegara", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 14997.3, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 0, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Sidanegara", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 14997.3, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 23366, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Gunungsimping", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 13446.33, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 17311, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Tegalreja", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 2125.26, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 9188, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Sidakaya", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 7466.84, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 11751, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}, {"NAMOBJ": "Cilacap", "Luas_Mangrove_Kritis_ha": 0.0, "Total_Karbon_tonC": 10932.16, "Potensi_Gain_CO2e": 0.0, "Nilai_Konservatif_Rp": 0.0, "Nilai_Optimis_Rp": 0.0, "Estimasi_Penduduk": 10052, "Tipologi_Intervensi": "Q4: Pengendalian Ruang", "Intervensi": "Pengendalian alih fungsi lahan sesuai RTRW dan pemantauan berkala."}];
     const colDesa = "NAMOBJ";
 
     function badgeClass(t) {
@@ -134,7 +727,6 @@
       if (t.includes('Q3')) return 'badge-q3';
       return 'badge-q4';
     }
-
     function renderTable(list) {
       const tbody = document.getElementById('tableBody');
       tbody.innerHTML = '';
@@ -152,12 +744,10 @@
         tbody.appendChild(tr);
       });
     }
-
     function filterData(q) {
       if (q === 'ALL') renderTable(rawData);
       else renderTable(rawData.filter(d => d.Tipologi_Intervensi === q));
     }
-
     function openModal(r) {
       document.getElementById('modalTitle').innerText = r[colDesa];
       const b = document.getElementById('modalBadge');
@@ -172,24 +762,12 @@
     }
     function closeModal() { document.getElementById('detailModal').classList.add('hidden'); }
 
-    // Render Grafik Top 10
-    const top10 = [...rawData].sort((a,b) => b.Luas_Mangrove_Kritis_ha - a.Luas_Mangrove_Kritis_ha).slice(0,10);
-    new Chart(document.getElementById('chartTop10'), {
-      type: 'bar',
-      data: {
-        labels: top10.map(d => d[colDesa]),
-        datasets: [{ label: 'Mangrove Kritis (ha)', data: top10.map(d => d.Luas_Mangrove_Kritis_ha), backgroundColor: '#b91c1c', borderRadius: 4 }]
-      },
-      options: { indexAxis: 'y', responsive: true, plugins: { legend: { display: false } } }
-    });
-
-    // Render Grafik Proyeksi 2021-2042
     new Chart(document.getElementById('chartProyeksi'), {
       type: 'line',
       data: {
         labels: ['2021', '2027', '2032', '2037', '2042'],
         datasets: [
-          { label: 'Skenario BaU (Degradasi)', data: [9.65, 9.50, 9.36, 9.21, 9.07], borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.1)', tension: 0.3 },
+          { label: 'Business as Usual (BaU)', data: [9.65, 9.50, 9.36, 9.21, 9.07], borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,0.1)', tension: 0.3 },
           { label: 'Rehabilitasi Prioritas', data: [9.65, 9.67, 9.68, 9.69, 9.70], borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', tension: 0.3 }
         ]
       },
@@ -198,5 +776,39 @@
 
     renderTable(rawData);
   </script>
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+  
+
+
+  <footer class="bg-slate-900 text-slate-400 text-xs text-center py-10 px-6 mt-16 border-t border-slate-800">
+    <div class="max-w-2xl mx-auto space-y-4">
+      <div>
+        <p class="text-sm font-bold text-slate-100">UAS PL4016 Urban Analytics • Kelompok 2 • PWK ITB Kampus Cirebon</p>
+        <p class="mt-1 text-slate-400">Sumber Data: ESA WorldCover 10m (2021), Sentinel-2 SR (GEE), Batas Desa Cilacap, WorldPop 100m (2020)</p>
+      </div>
+      <div class="pt-4 border-t border-slate-700/70 max-w-md mx-auto">
+        <p class="font-bold text-slate-200 mb-2 uppercase tracking-wider text-[11px]">Anggota Kelompok</p>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-left text-xs text-slate-300">
+          <span>Najwa Rumondang C. H. N.</span><span class="text-right font-mono text-slate-400">15423097</span>
+          <span>Shofura Dinda Nur Syahlaa</span><span class="text-right font-mono text-slate-400">15423104</span>
+          <span>Deedat Hudal Akbar</span><span class="text-right font-mono text-slate-400">15423112</span>
+          <span>Audy Amariztha Rapsolly H.</span><span class="text-right font-mono text-slate-400">15423118</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
